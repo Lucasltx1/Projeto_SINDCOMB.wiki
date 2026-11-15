@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Releases do MVP — Projeto SINDCOMB</h1>
 <p>Sistema de acompanhamento processual para o setor jurídico do SINDCOMB (uso restrito à administração e aos advogados).
-O detalhamento de cada história (fluxos, regras, endpoints e status) está em <code>especificacao-historias-usuario.md</code>.</p>
+O detalhamento de cada história (fluxos, regras, endpoints e status) está em <code>Especificação-Histórias-de-Usuário.md</code>.</p>
 <hr>
 <h2>1. Organização das releases e sprints</h2>
 
