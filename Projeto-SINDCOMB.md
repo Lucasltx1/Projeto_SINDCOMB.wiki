@@ -26,11 +26,13 @@ Esta Wiki reúne a documentação funcional e técnica do SINDCOMB, incluindo o 
 
 5. **[[Auditoria e recuperação de senha]]** — Recuperação de acesso, registro de operações, auditoria e testes automatizados.
 
+6. **[[Dívidas técnicas]]** — Evidências, prioridades e ações em acompanhamento.
+
 ## Desenvolvimento e Validação
 
 O sistema está em desenvolvimento, e suas funcionalidades são implementadas e validadas pela equipe responsável pelo projeto.
 
-Os testes são realizados em ambientes locais, utilizando tecnologias como Docker, PostgreSQL e Redis, antes da preparação da versão final para implantação.
+Os testes também são executados no CI. A suíte Playwright usa Chromium, dados fictícios e, nos cenários integrados, Docker, PostgreSQL, Redis e MailDev; consulte a página de testes para o escopo e as limitações.
 
 A documentação poderá ser atualizada conforme o desenvolvimento do sistema avançar.
 

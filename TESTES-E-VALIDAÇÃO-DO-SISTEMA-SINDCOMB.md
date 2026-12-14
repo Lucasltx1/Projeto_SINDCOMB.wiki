@@ -1,6 +1,14 @@
 
 # TESTES E VALIDAÇÃO DO SISTEMA SINDCOMB
 
+## Estado da automação Playwright — 14/12/2026
+
+Há sete cenários em Chromium: cinco usam API simulada e dois exercitam API, PostgreSQL, Redis e MailDev em ambiente Docker isolado. Eles abrangem autenticação (US-03), recuperação de senha (US-05), consulta de processo (US-08) e uma verificação de permissão (US-02). Em 14/12/2026, os sete passaram no [CI da main](https://github.com/Lucasltx1/Projeto_SINDCOMB/actions/runs/49309183816), na revisão `3a5f6a9`.
+
+Os casos, pré-condições, comandos e resultados esperados estão em [`docs/testes-playwright.md`](https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/testes-playwright.md). `yarn test:e2e`, na pasta `frontend`, executa os cinco cenários simulados; `./scripts/run-playwright-integration.sh`, na raiz, executa os sete. O CI publica o relatório HTML e os traces como artefato. Use apenas dados fictícios.
+
+Essa cobertura é **parcial**: não comprova todos os fluxos, navegadores, integrações judiciais, segurança, desempenho ou critérios de liberação abaixo. As seções seguintes são um plano e checklist da equipe, não um registro de que tudo foi executado.
+
 ## 1. PRINCÍPIO
 
 A equipe de desenvolvimento não possui um servidor separado para testes e homologação.
@@ -95,7 +103,7 @@ Sistema envia e-mail
 Advogado consulta a notificação
 ```
 
-Cada fluxo deverá ser executado manualmente pela equipe.
+Os fluxos não cobertos pela automação deverão ser executados manualmente pela equipe.
 
 ## 6. SIMULAÇÃO DOS PROCESSOS JUDICIAIS
 
