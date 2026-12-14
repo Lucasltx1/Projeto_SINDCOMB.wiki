@@ -38,6 +38,7 @@ Next.js, React, TypeScript, FastAPI, PostgreSQL, Redis e Docker Compose.
 4. [[Auditoria e recuperação de senha]]: recuperação de acesso e auditoria.
 5. [[Configuração segura do backend]]: ambiente e segurança.
 6. [[TESTES E VALIDAÇÃO DO SISTEMA SINDCOMB]]: testes e checklist de liberação.
+7. [[Dívidas técnicas]]: evidências, prioridades e ações de tratamento.
 
 ## Equipe
 
