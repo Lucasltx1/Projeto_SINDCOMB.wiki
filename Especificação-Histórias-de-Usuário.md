@@ -52,7 +52,7 @@ US-16 | Painel com indicadores | Painel limitado a CRUD de advogados e associado
 <ul>
 <li>Testes do backend rodando no Docker: <code>docker compose --env-file .env --profile tests run --rm backend-tests</code> (SQLite em memória, sem tocar no PostgreSQL de desenvolvimento).</li>
 <li>Áreas planejadas, conforme a página de testes da Wiki: funcional, simulação de processos, sincronização, duplicidade, permissão, segurança, notificações, petições, documentos, auditoria, desempenho local, regressão, instalação e teste por membro diferente da equipe. A cobertura atual é parcial.</li>
-<li>Playwright em Chromium: cinco cenários com API simulada e dois integrados com API, PostgreSQL, Redis e MailDev. Detalhes e limitações em <a href="https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/testes-playwright.md">docs/testes-playwright.md</a>.</li>
+<li>Playwright em Chromium: sete cenários de interface com API simulada, três testes do cliente HTTP e dois integrados com API, PostgreSQL, Redis e MailDev. Detalhes e limitações em <a href="https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/testes-playwright.md">docs/testes-playwright.md</a>.</li>
 <li>Serviços externos (DataJud, DJEN, SMTP, IA) simulados.</li>
 </ul>
 <p><strong>Critérios de verificação:</strong> suíte executa em um comando; falha em qualquer regra de permissão ou de segurança quebra a execução.</p>

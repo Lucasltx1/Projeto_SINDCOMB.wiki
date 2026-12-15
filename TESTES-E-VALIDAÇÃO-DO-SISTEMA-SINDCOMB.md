@@ -1,11 +1,11 @@
 
 # TESTES E VALIDAÇÃO DO SISTEMA SINDCOMB
 
-## Estado da automação Playwright — 14/12/2026
+## Estado da automação Playwright — 15/12/2026
 
-Há dez testes em Chromium: cinco cenários de interface usam API simulada, três cobrem o cliente HTTP e dois exercitam API, PostgreSQL, Redis e MailDev em ambiente Docker isolado. Eles abrangem autenticação (US-03), recuperação de senha (US-05), consulta de processo (US-08), uma verificação de permissão (US-02) e respostas JSON válidas, inválidas e vazias. Em 14/12/2026, os dez passaram no [CI mais recente da main](https://github.com/Lucasltx1/Projeto_SINDCOMB/actions/runs/49321764083), na revisão `68c3fd9`.
+Há doze testes em Chromium: sete cenários de interface usam API simulada, três cobrem o cliente HTTP e dois exercitam API, PostgreSQL, Redis e MailDev em ambiente Docker isolado. Eles abrangem autenticação (US-03), recuperação de senha (US-05), consulta de processo (US-08), uma verificação de permissão (US-02), respostas JSON, carregamento de processos e edição de modelos de petição. Em 14/12/2026, os dez testes então existentes passaram no [CI da main](https://github.com/Lucasltx1/Projeto_SINDCOMB/actions/runs/49321764083), na revisão `68c3fd9`; esse resultado não comprova a execução dos dois testes adicionados posteriormente.
 
-Os casos, pré-condições, comandos e resultados esperados estão em [`docs/testes-playwright.md`](https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/testes-playwright.md). `yarn test:e2e`, na pasta `frontend`, executa os oito testes locais; `./scripts/run-playwright-integration.sh`, na raiz, executa os dez. O CI publica o relatório HTML e os traces como artefato. Use apenas dados fictícios.
+Os casos, pré-condições, comandos e resultados esperados estão em [`docs/testes-playwright.md`](https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/testes-playwright.md). `yarn test:e2e`, na pasta `frontend`, executa os dez testes locais; `./scripts/run-playwright-integration.sh`, na raiz, executa os doze. O CI publica o relatório HTML e os traces como artefato. Use apenas dados fictícios.
 
 Essa cobertura é **parcial**: não comprova todos os fluxos, navegadores, integrações judiciais, segurança, desempenho ou critérios de liberação abaixo. As seções seguintes são um plano e checklist da equipe, não um registro de que tudo foi executado.
 
