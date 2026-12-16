@@ -1,43 +1,34 @@
-# Política de Retenção e Descarte de Anexos — Issue #57
+## Testes automatizados e evidências — Atualização de 16/12/2026
 
-**Status: Proposta em análise — pendente de aprovação pela equipe.**
+Foram implementados testes automatizados para validar a preservação dos documentos anexados após a anonimização de usuários e associados no SINDCOMB.
 
-## 1. Contextualização
+**Testes realizados:**
+- Preservação do arquivo físico e dos metadados essenciais após a anonimização de um advogado.
+- Preservação dos anexos após a anonimização de um associado.
 
-Atualmente, quando um advogado ou associado é excluído do SINDCOMB, o sistema anonimiza suas referências pessoais, mas preserva os arquivos anexados aos processos.
+Os testes utilizaram arquivos fictícios e diretórios temporários, sem alterar arquivos reais ou dados de produção.
 
-Essa medida evita a perda de documentos processuais importantes, porém exige uma política formal de retenção e descarte.
+### Resultados
 
-## 2. Política proposta
+Os testes foram executados automaticamente pelo GitHub Actions, utilizando a suíte `unittest` do backend.
 
-A proposta estabelece que a exclusão de um usuário não deve resultar automaticamente na exclusão dos documentos associados.
+- **108 testes executados**
+- **108 testes aprovados**
+- **0 falhas**
+- CI do backend e frontend aprovada.
+- Verificações de segurança aprovadas no Pull Request #64.
 
-Antes de qualquer descarte, deverão ser considerados:
+### Situação atual
 
-- A necessidade de preservação do documento para o processo judicial.
-- Os prazos e as obrigações legais de conservação.
-- A existência de outros usuários ou processos vinculados.
-- A autorização do responsável pelo tratamento dos dados.
-- A existência de cópias e backups.
+A proposta de política de retenção, os testes automatizados e o relatório de evidências estão integrados à branch `main`.
 
-## 3. Segurança e rastreabilidade
+A exclusão de usuários continua preservando os documentos processuais, sem implementar descarte automático.
 
-Qualquer procedimento de descarte deverá ser autorizado, registrado e testado previamente em ambiente isolado.
+A Issue #57 permanece aberta até a aprovação da política de retenção pela equipe, a realização do inventário dos anexos e backups e a validação das medidas adicionais necessárias.
 
-Os arquivos devem permanecer protegidos contra acessos indevidos. Nenhuma exclusão automática deverá ser implementada antes da aprovação da política.
+### Referências
 
-## 4. Situação da implementação
-
-A proposta documental foi adicionada ao repositório por meio do Pull Request #63, integrado à branch `main`.
-
-Nenhuma alteração no comportamento de exclusão de usuários ou anexos foi realizada.
-
-## 5. Próximas etapas
-
-A equipe deverá aprovar os critérios de retenção, definir responsáveis, avaliar as alterações necessárias no backend e validar os procedimentos com testes.
-
-## 6. Referências
-
-- [Issue #57 — Retenção de anexos](https://github.com/Lucasltx1/Projeto_SINDCOMB/issues/57)
-- [PR #63 — Proposta documental](https://github.com/Lucasltx1/Projeto_SINDCOMB/pull/63)
-- [Documento completo da proposta](https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/proposta-retencao-anexos-issue-57.md)
+- [Issue #57](https://github.com/Lucasltx1/Projeto_SINDCOMB/issues/57)
+- [Pull Request #64](https://github.com/Lucasltx1/Projeto_SINDCOMB/pull/64)
+- [Relatório completo de evidências](https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/evidencias-testes-issue-57.md)
+- [Proposta de política de retenção](https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/proposta-retencao-anexos-issue-57.md)
