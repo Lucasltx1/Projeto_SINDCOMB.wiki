@@ -95,6 +95,44 @@ Nenhum procedimento automático de descarte foi implementado.
 
 ---
 
+
+## 7. Atualização — PR #70
+
+O PR #70 foi integrado à branch `main`, complementando a preparação técnica da Issue #57.
+
+### Atividades realizadas
+
+- Elaboração de uma matriz de decisão para aprovação da política de retenção, incluindo prazos, responsabilidades, exceções e procedimentos de descarte.
+- Criação de testes com anexos fictícios para identificar arquivos órfãos, referências ausentes e duplicidades.
+- Simulação de backup em arquivo ZIP e restauração em diretório temporário.
+- Verificação da integridade dos arquivos por SHA-256.
+- Preparação de documentação técnica e checklist de revisão e aceite para a equipe.
+
+### Resultados
+
+O GitHub Actions executou **117 testes de backend**, todos aprovados, incluindo o novo teste de backup e restauração de anexos fictícios.
+
+As verificações do frontend, Playwright e GitGuardian também foram aprovadas.
+
+Nenhum arquivo, banco de dados ou backup real foi alterado durante os testes.
+
+### Situação atual
+
+A preparação técnica foi ampliada e validada por testes automatizados.
+
+A Issue #57 permanece aberta, aguardando:
+
+- Aprovação da política de retenção pela equipe.
+- Inventário operacional autorizado de anexos e backups.
+- Implementação do tratamento definitivo, caso necessário.
+- Registro das evidências operacionais e aceite final.
+
+**Referências:**
+
+- [PR #70](https://github.com/Lucasltx1/Projeto_SINDCOMB/pull/70)
+- [Issue #57](https://github.com/Lucasltx1/Projeto_SINDCOMB/issues/57)
+
+
 ## Conclusão
 
 A preparação técnica da Issue #57 avançou com a elaboração da proposta de retenção, a implementação do inventário não destrutivo e a ampliação dos testes automatizados.
