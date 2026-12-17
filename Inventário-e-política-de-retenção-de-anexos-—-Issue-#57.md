@@ -1,41 +1,102 @@
-# Inventário e retenção de anexos — Issue #57
 
-## Objetivo
+# Issue #57 — Política de Retenção e Inventário de Anexos
 
-Documentar o tratamento dos anexos processuais após a exclusão ou anonimização de usuários, garantindo sua preservação até que a equipe aprove uma política definitiva de retenção e descarte.
+**Projeto:** Sistema de Acompanhamento Processual — SINDCOMB  
+**Área:** Backend, Banco de Dados e Segurança  
+**Situação:** Etapa técnica desenvolvida e testada; aguardando aprovação da política de retenção.
 
-## Desenvolvimento realizado
+---
 
-Foram implementadas e documentadas as seguintes melhorias:
+## 1. Objetivo
 
-- **PR #63:** proposta de política de retenção de anexos.
-- **PR #64:** testes de preservação dos arquivos durante a anonimização de usuários.
-- **PR #67:** ferramenta de inventário não destrutivo para identificar arquivos ausentes, órfãos, referências duplicadas e caminhos inseguros.
-- **PR #68:** ampliação dos testes automatizados e validação da leitura de metadados em PostgreSQL 17 temporário.
+A Issue #57 trata da preservação e do descarte de anexos processuais após a exclusão ou anonimização de usuários no SINDCOMB.
 
-## Resultados dos testes
+Atualmente, a exclusão de um usuário pode anonimizar suas informações e desvincular sua autoria, mas não remove automaticamente os documentos armazenados.
 
-A execução do GitHub Actions referente ao PR #68 foi concluída com sucesso.
+O objetivo é estabelecer mecanismos seguros para identificar, preservar e, quando autorizado, tratar esses arquivos conforme uma política de retenção aprovada pela equipe.
 
-- 116 testes de backend aprovados.
-- Teste integrado com PostgreSQL executado e aprovado.
-- Verificações do frontend e Playwright aprovadas.
-- GitGuardian sem detecção de segredos.
+## 2. Implementações realizadas
 
-Os testes utilizaram ambientes temporários e dados fictícios, sem alterar documentos reais.
+- **PR #63 — Política de retenção:** elaboração de uma proposta documental contendo regras de conservação, responsabilidades, exceções e tratamento de backups.
+- **PR #64 — Preservação de anexos:** testes automatizados para verificar que a anonimização de advogados e associados não remove automaticamente arquivos vinculados aos processos.
+- **PR #67 — Inventário não destrutivo:** desenvolvimento de uma ferramenta que compara os metadados dos documentos com os arquivos armazenados.
+- **PR #68 — Validação integrada:** ampliação dos testes de segurança e integração com PostgreSQL 17 em ambiente temporário.
 
-## Situação atual
+Os PRs #63, #64, #67 e #68 foram integrados à branch `main`.
 
-A preparação técnica e os testes automatizados foram ampliados e integrados ao projeto.
+## 3. Funcionamento do inventário
 
-Entretanto, a política de retenção ainda necessita de aprovação da equipe. Também estão pendentes o inventário autorizado dos anexos e backups, a definição do tratamento definitivo e seu aceite operacional.
+A ferramenta permite identificar:
 
-A Issue #57 permanece aberta até a conclusão dessas etapas.
+- Arquivos físicos sem correspondência no banco de dados.
+- Registros que apontam para arquivos inexistentes.
+- Referências duplicadas.
+- Caminhos inseguros e links simbólicos.
+- Documentos sem autoria associada.
+- Problemas durante a leitura dos diretórios.
 
-## Documentação e referências
+O inventário funciona em **modo somente leitura**, sem excluir arquivos, alterar registros ou modificar backups.
 
-- [Issue #57](https://github.com/Lucasltx1/Projeto_SINDCOMB/issues/57)
-- [PR #67 — Inventário não destrutivo](https://github.com/Lucasltx1/Projeto_SINDCOMB/pull/67)
+Os arquivos físicos ficam no diretório definido por `SINDCOMB_STORAGE_DIR`, enquanto os metadados são armazenados na tabela `documento` do PostgreSQL.
+
+A identificação de um arquivo órfão ou de um documento sem autoria não autoriza sua exclusão.
+
+## 4. Testes e resultados
+
+Os testes foram desenvolvidos em Python, utilizando `unittest`, SQLAlchemy, diretórios temporários e PostgreSQL 17 no GitHub Actions.
+
+Foram verificados cenários envolvendo preservação de anexos, caminhos inválidos, arquivos ausentes, links simbólicos e proteção das informações apresentadas no relatório.
+
+O teste integrado também confirmou que a consulta ao PostgreSQL ocorreu em uma transação somente leitura.
+
+### Resultados do PR #68
+
+| Verificação | Resultado |
+|---|---|
+| Backend | 116 testes aprovados |
+| Integração PostgreSQL | Aprovada |
+| Frontend | Aprovada |
+| Playwright | Aprovado |
+| GitGuardian | Nenhum segredo detectado |
+
+**Evidência:** [Execução dos testes no GitHub Actions](https://github.com/Lucasltx1/Projeto_SINDCOMB/actions/runs/49950502875).
+
+Os testes utilizaram dados fictícios e ambientes temporários, sem modificar anexos reais.
+
+## 5. Pendências
+
+Ainda são necessárias as seguintes atividades:
+
+- [ ] Aprovar a política de retenção, incluindo prazos, responsabilidades e exceções.
+- [ ] Realizar o levantamento dos anexos e backups afetados em ambiente autorizado.
+- [ ] Implementar e testar o tratamento definitivo, caso necessário.
+- [ ] Registrar as evidências operacionais e obter o aceite final da equipe.
+
+Nenhum procedimento automático de descarte foi implementado.
+
+**A Issue #57 permanece aberta até a conclusão dessas etapas.**
+
+## 6. Documentação e referências
+
+### Pull Requests
+
+- [PR #63 — Proposta de política de retenção](https://github.com/Lucasltx1/Projeto_SINDCOMB/pull/63)
+- [PR #64 — Testes de preservação](https://github.com/Lucasltx1/Projeto_SINDCOMB/pull/64)
+- [PR #67 — Ferramenta de inventário](https://github.com/Lucasltx1/Projeto_SINDCOMB/pull/67)
 - [PR #68 — Validação integrada](https://github.com/Lucasltx1/Projeto_SINDCOMB/pull/68)
-- [PR #69 — Documentação das evidências](https://github.com/Lucasltx1/Projeto_SINDCOMB/pull/69)
-- [Execução dos testes no GitHub Actions](https://github.com/Lucasltx1/Projeto_SINDCOMB/actions/runs/49950502875)
+- [PR #69 — Documentação complementar](https://github.com/Lucasltx1/Projeto_SINDCOMB/pull/69)
+
+### Documentação técnica
+
+- [Proposta de política de retenção](https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/proposta-retencao-anexos-issue-57.md)
+- [Inventário não destrutivo](https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/inventario-anexos-issue-57.md)
+- [Evidências dos testes](https://github.com/Lucasltx1/Projeto_SINDCOMB/blob/main/docs/evidencias-testes-issue-57.md)
+- [Issue #57](https://github.com/Lucasltx1/Projeto_SINDCOMB/issues/57)
+
+---
+
+## Conclusão
+
+A preparação técnica da Issue #57 avançou com a elaboração da proposta de retenção, a implementação do inventário não destrutivo e a ampliação dos testes automatizados.
+
+Os testes foram aprovados no GitHub Actions. Entretanto, a conclusão integral da issue ainda depende da aprovação da política de retenção, da execução do inventário operacional autorizado e do aceite final da equipe.
